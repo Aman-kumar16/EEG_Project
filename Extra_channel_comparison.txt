@@ -1,0 +1,44 @@
+pip install mne mne-bids
+
+from mne_bids import BIDSPath, read_raw_bids
+import pandas as pd
+
+bids_root = r'E:\masters Stuttgart\Uni Work\sem 3\EEG\EEG_project\data\ds004347'
+bids_path = BIDSPath(subject='001', task='jacobsen', root=bids_root, datatype='eeg')
+
+# 1️⃣ Read raw EEG
+raw = read_raw_bids(bids_path=bids_path)
+
+# 2️⃣ Preload data into memory
+raw.load_data()
+
+# 3️⃣ Check channels
+print("Channel names:", raw.ch_names)
+print("Number of channels:", len(raw.ch_names))
+
+# 4️⃣ Check channels.tsv for extra channels
+channels_tsv = bids_root + r'\sub-001\eeg\sub-001_task-jacobsen_channels.tsv'
+channels_df = pd.read_csv(channels_tsv, sep='\t')
+tsv_channels = channels_df['name'].tolist()
+
+extra_channel = set(raw.ch_names) - set(tsv_channels)
+print("Extra channel in raw data:", extra_channel)
+
+# Optional: drop extra channel if not needed
+# raw.drop_channels(list(extra_channel))
+
+# Clean raw channels
+raw_channels = sorted([ch.strip() for ch in raw.ch_names])
+
+# Clean TSV channels: strip spaces and remove quotes
+tsv_channels = sorted([ch.strip().strip("'").strip('"') for ch in channels_df['name'].tolist()])
+
+# Find differences
+extra_in_raw = set(raw_channels) - set(tsv_channels)
+missing_in_raw = set(tsv_channels) - set(raw_channels)
+
+print("Extra channels in raw data:", extra_in_raw)
+print("Channels in TSV missing from raw data:", missing_in_raw)
+
+
+

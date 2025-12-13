@@ -7,3 +7,16 @@ To fix the clutter, we can use `mne.viz.plot_compare_evokeds` function
 It will average the channels (creating a "Region of Interest") and show us exactly the difference between our conditions.
 
 So i am thinking of keeping the current plot and then generate an extra plot that provides the difference.
+
+**New Plot**
+I have generated a new plot and i just included channels ['PO7', 'PO8'] and took mean of them for symmetry and reflection.
+This creates a single, robust "Posterior ROI" (Region of Interest) signal. Since the SPN effect is bilateral (happens on both sides), averaging them reduces noise
+WHY?
+The SPN effect is specific to the lateral posterior electrodes. Including the midline channels (Oz, POz) often dilutes the effect because they pick up different visual processes. By focusing only on PO7 and PO8, we strip away the extra information to answer one specific question: "Is there a difference between Symmetry and Random?"
+
+
+We are getting a Warning: 
+RuntimeWarning: The number of channels in the channels.tsv sidecar file (72) does not match the number of channels in the raw data file (73). Will not try to set channel names.
+
+On checking this i got to that :Extra channels in raw is : {'Status'}
+To double check, run the script in Extra_channel_comparison.txt

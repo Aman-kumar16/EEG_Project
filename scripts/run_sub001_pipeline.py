@@ -59,6 +59,7 @@ def run_for_subject(subject: str) -> None:
     viz.plot_raw_vs_clean(raw, raw_clean, subject)
     viz.plot_ica_components(ica, subject)
     viz.plot_erp(evokeds, subject)
+    viz.plot_erp_comparison(evokeds, subject)
     viz.plot_butterfly(evokeds, subject)
 
     print(f"Finished pipeline for sub-{subject}\n")
