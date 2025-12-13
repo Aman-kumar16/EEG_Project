@@ -1,0 +1,9 @@
+Right now the plot_erp shows 12 channels 6 for symmetry and 6 for rotation. 
+This is because we have signals with same colour twice as they belong to same exact position.
+Our plot loop runs twice on the same set of axes—once for the "Random" condition and once for the "Symmetry" condition.
+Channels shows yet are (PO7, PO8, Oz, O1, O2, POz).
+
+To fix the clutter, we can use `mne.viz.plot_compare_evokeds` function
+It will average the channels (creating a "Region of Interest") and show us exactly the difference between our conditions.
+
+So i am thinking of keeping the current plot and then generate an extra plot that provides the difference.

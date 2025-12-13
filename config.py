@@ -54,7 +54,7 @@ EVENT_ID = {
 IGNORE_EVENT_VALUES = [255]  # start/sync trigger
 
 # Channels of interest for ERP plot (occipital / parietal)
-ERP_CHANNELS = ["Oz", "O1", "O2", "POz"]
+ERP_CHANNELS = ["PO7", "PO8", "Oz", "O1", "O2", "POz"]
 
 # General figure output folder
 FIG_ROOT = DERIV_ROOT / "figures"

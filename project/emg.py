@@ -67,7 +67,7 @@ def compute_emg_zscore(epochs: mne.Epochs) -> pd.DataFrame:
         columns=list(present_emg_channels.keys())
     )
     
-    # --- FIX: Create Reverse Mapping for Event Names ---
+    # Create Reverse Mapping for Event Names ---
     # config.EVENT_ID is {'random': 1, 'symmetry': 3}
     # We need {1: 'random', 3: 'symmetry'} to look up names by integer code.
     id_to_ident = {v: k for k, v in config.EVENT_ID.items()}

@@ -46,10 +46,15 @@ def plot_raw_vs_clean(
     """
     Plot a short segment of raw vs ICA-cleaned data for visual comparison.
     """
+    # FIX: Define a scaling dictionary to prevent overlap
+    # 50e-6 = 50 microvolts per trace division
+    my_scalings = dict(eeg=50e-6) 
+
     fig = raw_before.plot(
         start=start,
         duration=duration,
         n_channels=20,
+        scalings=my_scalings, # <--- Apply fixed scaling here
         show=False,
         title=f"sub-{subject}: raw (top) vs clean (bottom)",
     )
@@ -61,6 +66,7 @@ def plot_raw_vs_clean(
         start=start,
         duration=duration,
         n_channels=20,
+        scalings=my_scalings, # <--- Apply fixed scaling here
         show=False,
         title=f"sub-{subject}: cleaned segment",
     )
@@ -69,7 +75,6 @@ def plot_raw_vs_clean(
     plt.close(fig2)
 
     print(f"Saved raw vs clean segment plots to {out} and {out2}")
-
 
 def plot_ica_components(ica, subject: str):
     """
@@ -105,31 +110,41 @@ def plot_ica_components(ica, subject: str):
     fig.savefig(fig_path, dpi=150)
     print(f"Saved ICA components figure to {fig_path}")
 
-
 def plot_erp(
     evokeds: Dict[str, mne.Evoked],
     subject: str,
 ) -> None:
     """
     Plot ERP for channels of interest for each condition.
+    Restores spatial colors and head topography.
     """
+    # Select channels based on config
     picks = [ch for ch in config.ERP_CHANNELS if ch in evokeds[next(iter(evokeds))].ch_names]
 
     if not picks:
         print("No ERP channels found in data; skipping ERP plot.")
         return
 
-    fig, ax = plt.subplots(figsize=(6, 4))
+    # Use a larger figure size so the head symbol and lines aren't squashed
+    fig, ax = plt.subplots(figsize=(12, 6))
+    
+    # Plot each condition
     for name, ev in evokeds.items():
         ev.plot(
             picks=picks,
             axes=ax,
             show=False,
-            spatial_colors=True,
+            spatial_colors=True, 
+            window_title=name,
             time_unit="s",
         )
 
+    # Add a title and save
     ax.set_title(f"sub-{subject}: ERP at {', '.join(picks)}")
+    
+    # Optional: If the plot is still too crowded with text, you can try removing the legend
+    # by commenting out the legend line, but usually, it's helpful.
+    
     out = config.FIG_ROOT / f"sub-{subject}_erp.png"
     fig.tight_layout()
     fig.savefig(out, dpi=150)
