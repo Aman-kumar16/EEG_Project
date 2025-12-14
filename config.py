@@ -24,7 +24,7 @@ ICA_METHOD = "fastica"
 ICA_N_COMPONENTS = 30  # can be None (all) or number < n_channels
 
 # List of ICA components to remove (will be updated after visual inspection)
-ICA_EXCLUDE = []  # e.g. [0, 1, 5]
+ICA_EXCLUDE = [0,1,3]  # e.g. [0, 1, 5]
 
 # Time window around each stimulus (in seconds)
 TMIN = -0.2
