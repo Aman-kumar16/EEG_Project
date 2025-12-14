@@ -116,7 +116,7 @@ def compute_and_save_emg_summary(df: pd.DataFrame, subject: str) -> None:
         print("="*40)
         print(summary_df)
         print("-" * 40)
-        print(f"ZM Difference (Sym - Rand): {diff_val_zm:.4f} " + ("(✅ CORRECT)" if diff_val_zm > 0 else "(❌ REVERSED)"))
+        print(f"ZM Difference (Sym - Rand): {diff_val_zm:.4f} " + ("(CORRECT)" if diff_val_zm > 0 else "(REVERSED)"))
         print(f"CS Difference (Sym - Rand): {diff_val_cs:.4f}")
         print("="*40 + "\n")
         

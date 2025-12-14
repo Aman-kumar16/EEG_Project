@@ -19,12 +19,16 @@ H_FREQ = 40.0  # low-pass
 # Powerline noise
 NOTCH_FREQS = (50.0,)  # Hz
 
+# Resampling rate (Hz)
+# 250 Hz is standard for ERP analysis (Nyquist = 125Hz, plenty for 40Hz filter)
+RESAMPLE_FREQ = 256
+
 # ICA parameters
 ICA_METHOD = "fastica"
 ICA_N_COMPONENTS = 30  # can be None (all) or number < n_channels
 
 # List of ICA components to remove (will be updated after visual inspection)
-ICA_EXCLUDE = [0,1,3]  # e.g. [0, 1, 5]
+ICA_EXCLUDE = [0,1,3]
 
 # Time window around each stimulus (in seconds)
 TMIN = -0.2
