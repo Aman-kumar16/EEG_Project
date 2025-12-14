@@ -105,8 +105,7 @@ def plot_ica_components(ica, subject: str):
         return
 
     # Save figure
-    out_dir = make_subject_figdir(subject)
-    fig_path = os.path.join(out_dir, f"sub-{subject}_ica_components.png")
+    fig_path = config.FIG_ROOT / f"sub-{subject}_ica_components.png"
     fig.savefig(fig_path, dpi=150)
     print(f"Saved ICA components figure to {fig_path}")
 
@@ -169,14 +168,14 @@ def plot_erp_comparison(evokeds: Dict[str, mne.Evoked], subject: str) -> None:
     colors = {'random': 'red', 'symmetry': 'blue'}
     
     # 3. Create the comparison plot
-    # FIX: Changed 'upper_right' to 'upper right' (removed underscore)
+    # Changed 'upper_right' to 'upper right' (removed underscore)
     figs = plot_compare_evokeds(
         evokeds,
         picks=valid_channels,
         combine='mean',          
         colors=colors,
         title=f"sub-{subject}: SPN Effect (Mean of {', '.join(valid_channels)})",
-        show_sensors='upper right', # <--- CORRECTED LINE
+        show_sensors='upper right',
         show=False
     )
     
