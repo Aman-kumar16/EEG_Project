@@ -53,6 +53,7 @@ def run_for_subject(subject: str) -> None:
     # 7) Compute EMG Z-scores (Affective Analysis)
     emg_df = emg.compute_emg_zscore(epochs)
     emg.save_emg_results(emg_df, subject)
+    emg.compute_and_save_emg_summary(emg_df, subject)
 
     # 8) Figures for Milestone 3
     viz.plot_psd_before_after(raw, raw_filt, subject)

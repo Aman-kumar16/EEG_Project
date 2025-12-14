@@ -89,3 +89,41 @@ def save_emg_results(df: pd.DataFrame, subject: str):
         fname = config.DERIV_ROOT / f"sub-{subject}_emg_zscores.csv"
         df.to_csv(fname, index=False)
         print(f"Saved EMG Z-scores to {fname}")
+
+def compute_and_save_emg_summary(df: pd.DataFrame, subject: str) -> None:
+    """
+    Calculates the mean EMG response per condition and saves it to a summary CSV.
+    """
+    if df.empty:
+        print("EMG DataFrame is empty. Skipping summary.")
+        return
+
+    # Group by condition and calculate the mean for ZM and CS
+    # We select only numeric columns to avoid errors
+    summary_df = df.groupby('condition')[['ZM', 'CS']].mean().reset_index()
+    
+    # Calculate the Difference (Symmetry - Random) for quick inspection
+    # This involves a bit of pivoting
+    try:
+        diff_val_zm = summary_df.loc[summary_df['condition'] == 'symmetry', 'ZM'].values[0] - \
+                      summary_df.loc[summary_df['condition'] == 'random', 'ZM'].values[0]
+        
+        diff_val_cs = summary_df.loc[summary_df['condition'] == 'symmetry', 'CS'].values[0] - \
+                      summary_df.loc[summary_df['condition'] == 'random', 'CS'].values[0]
+        
+        print("\n" + "="*40)
+        print(f"EMG SUMMARY FOR SUB-{subject}")
+        print("="*40)
+        print(summary_df)
+        print("-" * 40)
+        print(f"ZM Difference (Sym - Rand): {diff_val_zm:.4f} " + ("(✅ CORRECT)" if diff_val_zm > 0 else "(❌ REVERSED)"))
+        print(f"CS Difference (Sym - Rand): {diff_val_cs:.4f}")
+        print("="*40 + "\n")
+        
+    except IndexError:
+        print("Could not calculate differences (missing conditions).")
+
+    # Save to CSV
+    out_file = config.DERIV_ROOT / f"sub-{subject}_emg_summary.csv"
+    summary_df.to_csv(out_file, index=False)
+    print(f"Saved EMG summary stats to {out_file}")
