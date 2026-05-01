@@ -1,0 +1,6 @@
+venv/
+eeg_proj_env/
+__pycache__/
+.ipynb_checkpoints/
+data/
+*.pyc
